@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>کارت‌پستال مجازی ساناز 🌷</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fff1f5,#f7f0ff);font-family:Tahoma,Arial,sans-serif;color:#443443;display:flex;align-items:center;justify-content:center;padding:18px}
+.card{width:min(100%,520px);background:#fff;border-radius:24px;padding:26px 22px;box-shadow:0 12px 40px #6d3d5a20;border:1px solid #f4dce8}
+h1{font-size:22px;text-align:center;color:#a34770;margin:0 0 18px;line-height:1.9}
+#content{font-size:16px;line-height:2.15;white-space:pre-line}
+.options{display:grid;gap:11px;margin-top:22px}
+button{font-family:inherit;font-size:15px;line-height:1.8;border:1px solid #e8c5d5;border-radius:15px;padding:12px 14px;background:#fff7fa;color:#633e53;text-align:right;cursor:pointer;width:100%;transition:background .15s,transform .15s}
+button:active{transform:scale(.985);background:#fceaf2}
+#restart{margin-top:20px;text-align:center}
+.final{text-align:center;font-size:17px!important;line-height:2.35!important}
+</style>
+</head>
+<body>
+<main class="card">
+<h1 id="heading">💌 یک کارت‌پستال مجازی برای شما!!!!</h1>
+<div id="content"></div>
+<div class="options" id="options"></div>
+<button id="restart" hidden onclick="restart()">↻ شروع دوباره</button>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+function render(title, text, options, isFinal=false) {
+  $("heading").textContent = title;
+  $("content").textContent = text;
+  $("content").className = isFinal ? "final" : "";
+  const box = $("options");
+  box.replaceChildren();
+  options.forEach(([label, action]) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = label;
+    button.addEventListener("click", action);
+    box.appendChild(button);
+  });
+  $("restart").hidden = false;
+}
+function showWelcome() {
+  render("💌 یک کارت‌پستال مجازی برای شما!!!!",
+`سلام خانم معلم عزیز! 🌷
+
+یک کارت‌پستال مجازی به دست شما رسیده که با بقیه کارت‌پستال‌ها فرق داره!
+
+این یه کارت‌پستال هوشمنده که قراره شما رو وارد یه ماجراجویی کوچیک و سرگرم‌کننده کنه!
+
+دوست داری کمی ماجراجویی کنیم؟ 😍`,
+[
+["😍 آره، موافقم! بزن بریم", showIdentity],
+["🙈 نه، فعلاً وقت ندارم", () => render("💌", `ای وااای! 🥹 چه حیف شد! یه نفر کلی وقت گذاشته تا این کارت‌پستال رو به دستتون برسونه. البته ما اصراری نداریم! هر وقت فرصت کردید، برگردید؛ ما همین اطراف منتظرتونیم! 😂🌷`,
+[["😂 باشه، حالا که این‌قدر اصرار می‌کنید!", showIdentity],["👋 فعلاً خداحافظ", () => ending("هر وقت خواستید می‌تونید دوباره کارت‌پستال رو باز کنید. 🌷")]])]
+]);
+}
+function showIdentity() {
+  render("💌 مرحله دوم: احراز هویت",
+`فکر کردی زرنگی؟! 😏 اول باید هویت شما مشخص بشه؛ آخه این کارت‌پستال مخصوص خانم معلمه، نه هر کسی! 😂
+
+لطفاً خودتون رو معرفی کنید:`,
+[
+["🙋🏻‍♀️ به خدا خودمم، خانم معلمم!", showSuspiciousQuestion],
+["🕵️ یه نفرم که از شدت فضولی کلید کردم ببینم چه خبره!", () => render("💌", "عه! فضولی هم حدی داره عزیزم! 😂 اول کارت شناسایی!", identityOptions())],
+["😂 تورو خدا اجازه بده منم ببینم چه خبره!", () => render("💌", "نه دیگه! با التماس که نمیشه وارد حریم کارت‌پستال شد! 🤣", identityOptions())]
+]);
+}
+function identityOptions() {
+ return [
+ ["🙋🏻‍♀️ به خدا خودمم، خانم معلمم!", showSuspiciousQuestion],
+ ["🕵️ هنوزم کنجکاوم!", () => render("💌","هنوزم دست‌بردار نیستی؟! 😂 اول هویتت رو مشخص کن!",identityOptions())],
+ ["😂 تورو خدا اجازه بده منم ببینم چه خبره!", () => render("💌","نه دیگه! با التماس که نمیشه وارد حریم کارت‌پستال شد! 🤣",identityOptions())]
+ ];
+}
+function showSuspiciousQuestion() {
+ render("💌 مرحله سوم: یک سؤال مشکوک!",
+`خب خانم معلم، هویت شما تأیید شد! 😎 حالا که مطمئن شدیم خودتونید، می‌تونیم بریم سراغ اصل ماجرا...
+
+فقط قبلش یه سؤال:
+
+به نظرتون کسی که این کارت‌پستال رو فرستاده، چه نیتی داشته؟ 🤔`,
+[
+["🎁 حتماً یه سورپرایز توی کاره!", () => answerAndContinue("چه حدس خوبی! 🎁 ولی هنوز زوده که چیزی رو لو بدیم! 😁")],
+["😂 احتمالاً یکی حوصله‌اش سر رفته، خواسته منو سرگرم کنه!", () => answerAndContinue("😂 عجب! یعنی این همه زحمت رو گذاشتید پای بیکاری طراح؟!")],
+["🕵️ شک دارم یه نقشه‌ای پشت این ماجرا باشه!", () => answerAndContinue("آفرین! ظاهراً حس ششم‌تون فعاله؛ ولی فعلاً چیزی لو نمی‌دیم! 🤫")]
+]);
+}
+function answerAndContinue(text) {
+ render("💌", text, [["ادامه ماجراجویی 😍", showSurprise]]);
+}
+function showSurprise() {
+ render("💌 مرحله چهارم: سورپرایز موردعلاقه شما!",
+"خب خانم معلم، اگه قرار باشه یه سورپرایز دریافت کنید، کدوم رو انتخاب می‌کنید؟ 😎",
+[
+["🎁 یه هدیه باارزش و گرون‌قیمت!", () => render("💌","عههههه! چقدر پول‌دوستید شما خانم! 😂",[
+["🤪 متنبه شدم، حق با شماست؛ پول چرک کف دسته!", showLastQuestion],
+["🔙 برگشت به منوی قبل", showSurprise]
+])],
+["❤️ یه پیام صمیمانه و پر از محبت!", () => render("💌","آخییی! پس هنوز آدم‌هایی هستن که با چند کلمه قشنگ خوشحال می‌شن! ❤️",[["ادامه 😍",showLastQuestion]])],
+["📜 یه شعر زیبا که مخصوص خودم نوشته شده باشه!", () => render("💌","اوه اوه! شاعرپسند هم تشریف دارید! پس باید حواسمون به قافیه و ردیف باشه! 😂📜",[["ادامه 😍",showLastQuestion]])]
+]);
+}
+function showLastQuestion() {
+ render("💌 مرحله پنجم: آخرین سؤال!",
+`خب خانم معلم، به پایان ماجراجویی نزدیک شدیم! 😎
+
+فقط قبل از باز شدن کارت‌پستال، یه سؤال آخر داریم:
+
+فکر می‌کنید این همه ماجرا برای چی بود؟ 🤔`,
+[
+["😂 یکی خواسته حوصله‌ام سر نره!", () => lastAnswer("😂 عجب! یعنی این همه زحمت رو گذاشتید پای بیکاری طراح؟!")],
+["🎁 قراره یه سورپرایز دریافت کنم!", () => lastAnswer("🎁 چه انتظاراتی! امیدواریم سورپرایز ناامیدتون نکنه!")],
+["❤️ یکی خواسته یه مناسبت قشنگ رو بهم تبریک بگه!", () => lastAnswer("❤️ حس ششمتون خوب کار می‌کنه؛ ولی هنوز چیزی رو تأیید نمی‌کنیم!")]
+]);
+}
+function lastAnswer(text) {
+ render("💌", text, [["💌 باز کردن کارت‌پستال", finalCard]]);
+}
+function finalCard() {
+ render("💌",
+`مناسبت‌ها بهانه‌ای هستند برای یادآوری زیبایی‌هایی که در هیاهوی روزمرگی فراموش می‌شوند؛ و چه زیباست که گاهی بهانه‌ای باشد برای گفتن آنچه همیشه ارزش ستایش دارد.
+
+امیدوارم سهمتان از روزگار، به لطافت نگاهتان و زیبایی روح زنانه‌تان باشد.
+
+روز زن مبارک، ساناز خانم 🌷`,
+[["بستن کارت‌پستال 💌", () => ending("کارت‌پستال بسته شد. ممنون از همراهی‌تون! 🌷")]], true);
+}
+function ending(text) {
+ render("🌷", text, [["شروع دوباره", restart]]);
+}
+function restart() { showWelcome(); }
+showWelcome();
+</script>
+</body>
+</html>
